@@ -1,0 +1,10 @@
+.github/**
+.gitignore
+test/**
+node_modules/**
+package-lock.json
+PUBLISHING.md
+assets/*.svg
+*.vsix
+*.sha256
+SHA256SUMS

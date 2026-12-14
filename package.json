@@ -1,0 +1,114 @@
+{
+  "name": "rscode-netcoredbg",
+  "publisher": "panetes",
+  "displayName": "NetCoreDbg for RSCode (Apple Silicon)",
+  "description": "Debug local .NET apps in RSCode on Apple Silicon. Keep your coreclr launch configurations and open localhost URLs when ASP.NET Core starts listening.",
+  "version": "1.2.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "*",
+    "onDebugResolve:coreclr",
+    "onDebugResolve:netcoredbg"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "debuggers": [
+      {
+        "type": "netcoredbg",
+        "label": "Samsung NetCoreDbg",
+        "languages": [
+          "csharp",
+          "fsharp"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Absolute path to the compiled .NET application DLL."
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cwd": {
+                "type": "string"
+              },
+              "env": {
+                "type": "object"
+              },
+              "stopAtEntry": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "csharp"
+      },
+      {
+        "language": "fsharp"
+      }
+    ],
+    "commands": [
+      {
+        "command": "rscode-netcoredbg.install",
+        "title": "NetCoreDbg: Install Apple Silicon Debugger"
+      }
+    ]
+  },
+  "extensionDependencies": [
+    "vscode.debug-server-ready"
+  ],
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Panetes/rscode-netcoredbg.git"
+  },
+  "homepage": "https://github.com/Panetes/rscode-netcoredbg#readme",
+  "bugs": {
+    "url": "https://github.com/Panetes/rscode-netcoredbg/issues"
+  },
+  "keywords": [
+    "rscode",
+    ".net",
+    "csharp",
+    "coreclr",
+    "netcoredbg",
+    "debugger",
+    "asp.net"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "vsce package --target darwin-arm64 --no-dependencies",
+    "publish:ovsx": "ovsx publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "ovsx": "1.5.0"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.13"
+    }
+  }
+}
